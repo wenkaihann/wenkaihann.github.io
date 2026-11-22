@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenkai Han — Machine Learning Scientist</title>
+<meta name="description" content="Wenkai Han, machine learning scientist at the Broad Institute, building machine learning methods that connect DNA sequence variation to cellular function.">
+<style>
+  :root{
+    --bg:#fbfaf7; --surface:#ffffff; --ink:#1c1d1f; --muted:#5f6368; --line:#e6e3dc;
+    --accent:#0f6e5f; --accent-soft:#e3f1ee;
+    --a:#2a9d8f; --c:#457b9d; --g:#e9a23b; --t:#d1495b;
+    --maxw:860px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121314; --surface:#1a1c1e; --ink:#ecebe7; --muted:#a3a7ab; --line:#2c2f32;
+           --accent:#5fc4b2; --accent-soft:#16302b; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+      backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .brand{font-weight:650;color:var(--ink)}
+  nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}
+  nav ul a{color:var(--muted)} nav ul a:hover{color:var(--ink);text-decoration:none}
+  @media (max-width:680px){ nav ul{display:none} }
+
+  header.hero{padding:64px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center}
+  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);
+          display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--accent);
+          border:1px solid var(--line);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  h1{font-size:36px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+  .role{color:var(--muted);margin:0 0 14px}
+  .tagline{font-size:19px;margin:0 0 18px;max-width:44ch}
+  .tagline em{font-style:normal;color:var(--accent);font-weight:600}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;
+           color:var(--ink);background:var(--surface)}
+  .links a:hover{border-color:var(--accent);text-decoration:none}
+  .stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+  .stats div{font-size:13px;color:var(--muted)}
+  .stats b{display:block;font-size:22px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+  .bases{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.35em;
+         margin-top:36px;white-space:nowrap;overflow:hidden;opacity:.55;user-select:none}
+  .bases .A{color:var(--a)} .bases .C{color:var(--c)} .bases .G{color:var(--g)} .bases .T{color:var(--t)}
+  @media (max-width:640px){ .hero-grid{grid-template-columns:1fr} h1{font-size:30px} }
+
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 20px;font-weight:600}
+  .about p{margin:0 0 12px;max-width:68ch}
+
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .theme{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .theme h3{margin:0 0 6px;font-size:16px}
+  .theme p{margin:0;color:var(--muted);font-size:14px}
+  @media (max-width:720px){ .themes{grid-template-columns:1fr} }
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card .fig{aspect-ratio:16/9;background:#fff;display:grid;place-items:center;
+             padding:10px;border-bottom:1px solid var(--line)}
+  .card .fig img{width:100%;height:100%;object-fit:contain;display:block}
+  .card .body{padding:16px 18px 18px}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card .venue{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px}
+  .card p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+  .card .more{font-size:13px;display:flex;gap:14px}
+  @media (max-width:720px){ .cards{grid-template-columns:1fr} }
+
+  .news{list-style:none;margin:0;padding:0}
+  .news li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:6px 0;font-size:15px}
+  .news time{color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .pubs{list-style:none;margin:0;padding:0}
+  .pubs li{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .pubs li:last-child{border-bottom:none}
+  .pubs .t{font-weight:600} .pubs .t a{color:var(--ink)} .pubs .t a:hover{color:var(--accent)}
+  .pubs .au{color:var(--muted);font-size:14px}
+  .pubs .au b{color:var(--ink);font-weight:600}
+  .pubs .v{font-size:14px} .pubs .v i{color:var(--accent);font-style:normal;font-weight:600}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  @media (max-width:720px){ .two{grid-template-columns:1fr} }
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .list li:last-child{border-bottom:none}
+  .list .sub{display:block;color:var(--muted);font-size:13px}
+
+  .people{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .person{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .person a{font-weight:600}
+  .person span{display:block;color:var(--muted);font-size:13px}
+  @media (max-width:640px){ .people{grid-template-columns:1fr} }
+
+  footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">Wenkai Han</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#work">Selected work</a></li>
+    <li><a href="#pubs">Publications</a></li>
+    <li><a href="#mentoring">Mentoring</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div class="avatar"><img src="photo.jpg" alt="Wenkai Han"></div>
+    <div>
+      <h1>Wenkai Han</h1>
+      <p class="role">Machine Learning Scientist · Postdoctoral Associate, Xavier Lab, Broad Institute of MIT and Harvard</p>
+      <p class="tagline">I build machine learning methods that <em>connect DNA sequence variation to cellular function</em>.</p>
+      <div class="links">
+        <a href="CV.pdf">CV</a>
+        <a href="https://scholar.google.com/citations?user=NZanF70AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/wenkai-han-b78880252">LinkedIn</a>
+        <a href="https://github.com/wenkaihann">GitHub</a>
+        <a href="mailto:wenkaihann@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="bases" id="bases" aria-hidden="true"></div>
+</div></header>
+
+<main>
+<section id="about"><div class="wrap about">
+  <h2>About</h2>
+  <p>I am a machine learning scientist at the Broad Institute, working at the interface of machine learning and human genetics. My research asks how genetic variants change gene regulation in specific cell types, and how we can build models that read this from DNA sequence.</p>
+  <p>At the Broad, I link large-scale base-editing screens and single-cell multiome data to the functional interpretation of human genetic variants, in close collaboration with experimental teams. Before that, I completed my Ph.D. in Computer Science at KAUST with Xin Gao, building generative and self-supervised models for single-cell omics and pathogen evolution. I trained in both biology and computer science at the University of Science and Technology of China.</p>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>Research themes</h2>
+  <div class="themes">
+    <div class="theme">
+      <h3>Variant-to-function at scale</h3>
+      <p>Single-cell methods that read base-edited genotypes alongside the transcriptome, resolving how variants act in primary human immune cells.</p>
+    </div>
+    <div class="theme">
+      <h3>Regulatory genomics</h3>
+      <p>Enhancer–gene mapping, variant effect prediction, and fine-mapping to explain how non-coding variants act in specific cell types.</p>
+    </div>
+    <div class="theme">
+      <h3>Representation learning for biology</h3>
+      <p>Self-supervised and transfer learning across cells, modalities and species, with careful benchmarking of what models really learn.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="fig"><img src="figs/stagseq.jpg" alt="Single-cell genotyping and transcriptomics workflow" loading="lazy"></div>
+      <div class="body">
+        <h3>Reading genotype and transcriptome in the same cell</h3>
+        <div class="venue">bioRxiv · 2025</div>
+        <p>A single-cell method that reads base-edited genotypes directly from genomic DNA alongside the transcriptome, resolving mono- vs. biallelic variant effects in primary human immune cells.</p>
+        <div class="more"><a href="#">Preprint</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="fig"><img src="figs/unify.jpg" alt="Unify cross-species embedding" loading="lazy"></div>
+      <div class="body">
+        <h3>Unify: cellular evolution across species</h3>
+        <div class="venue">Nature Communications · 2026</div>
+        <p>A transfer-learning framework that integrates single-cell data across species spanning more than 700 million years of evolution, without one-to-one orthologs, and transfers perturbation responses from mouse to human.</p>
+        <div class="more"><a href="https://doi.org/10.1038/s41467-026-76230-y">Paper</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="fig"><img src="figs/mlaep.jpg" alt="MLAEP framework" loading="lazy"></div>
+      <div class="body">
+        <h3>Forecasting SARS-CoV-2 antigenic evolution</h3>
+        <div class="venue">Nature Communications · 2023</div>
+        <p>A deep learning framework that predicts antigenic evolution from spike sequence and forecasts the antigenic drift of emerging variants.</p>
+        <div class="more"><a href="#">Paper</a><a href="#">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="fig"><img src="figs/benchmark.jpg" alt="Cross-species integration benchmark overview" loading="lazy"></div>
+      <div class="body">
+        <h3>A cell type tree of life</h3>
+        <div class="venue">Nucleic Acids Research · 2025</div>
+        <p>The first systematic benchmark of cross-species single-cell integration methods, across 20 species and 23 datasets.</p>
+        <div class="more"><a href="#">Paper</a><a href="#">Code</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="news"><div class="wrap">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>2026.07</time><span><a href="https://doi.org/10.1038/s41467-026-76230-y"><i>Unify</i></a> published in <i>Nature Communications</i>.</span></li>
+    <li><time>2026</time><span>Awarded an Anthropic AI4Science Grant (PI) for AI-driven rare disease research.</span></li>
+    <li><time>2025</time><span>Preprint on single-cell genotyping of base-edited variants posted on bioRxiv.</span></li>
+    <li><time>2025</time><span>Saudi National Institute of Health grant on forecasting antigenic evolution in pandemic-prone viruses.</span></li>
+    <li><time>2024</time><span>Joined the Xavier Lab at the Broad Institute as a postdoctoral associate.</span></li>
+    <li><time>2024</time><span>Ph.D. in Computer Science, KAUST.</span></li>
+  </ul>
+</div></section>
+
+<section id="pubs"><div class="wrap">
+  <h2>Selected publications</h2>
+  <ul class="pubs">
+    <li>
+      <div class="t"><a href="https://doi.org/10.1038/s41467-026-76230-y">Unify learns cellular evolution with universal multimodal embeddings</a></div>
+      <div class="au">H. Zhong<sup>†</sup>, <b>W. Han<sup>†</sup></b>, G. Cui, et al.</div>
+      <div class="v"><i>Nature Communications</i>, 17, 9290, 2026</div>
+    </li>
+    <li>
+      <div class="t">Sensitive transcriptomics and genotyping reveals function of genetic variants in immunity</div>
+      <div class="au">K. Liu<sup>†</sup>, A. Rasmussen<sup>†</sup>, <b>W. Han<sup>†</sup></b>, et al.</div>
+      <div class="v"><i>bioRxiv</i>, 2025</div>
+    </li>
+    <li>
+      <div class="t">Benchmarking cross-species single-cell RNA-seq data integration methods: towards a cell type tree of life</div>
+      <div class="au">H. Zhong<sup>†</sup>, <b>W. Han<sup>†</sup></b>, et al.</div>
+      <div class="v"><i>Nucleic Acids Research</i>, 53(1), 2025</div>
+    </li>
+    <li>
+      <div class="t">Predicting the antigenic evolution of SARS-CoV-2 with deep learning</div>
+      <div class="au"><b>W. Han<sup>†</sup></b>, N. Chen<sup>†</sup>, X. Xu<sup>†</sup>, et al.</div>
+      <div class="v"><i>Nature Communications</i>, 14, 3478, 2023</div>
+    </li>
+    <li>
+      <div class="t">Self-supervised contrastive learning for integrative single-cell RNA-seq data analysis</div>
+      <div class="au"><b>W. Han<sup>†</sup></b>, Y. Cheng<sup>†</sup>, J. Chen<sup>†</sup>, et al.</div>
+      <div class="v"><i>Briefings in Bioinformatics</i>, 23(5), 2022</div>
+    </li>
+    <li>
+      <div class="t">HMD-ARG: hierarchical multi-task deep learning for annotating antibiotic resistance genes</div>
+      <div class="au">Y. Li<sup>†</sup>, Z. Xu<sup>†</sup>, <b>W. Han<sup>†</sup></b>, H. Cao<sup>†</sup>, et al.</div>
+      <div class="v"><i>Microbiome</i>, 9(1), 2021</div>
+    </li>
+  </ul>
+  <p class="note"><sup>†</sup> Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=NZanF70AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+</div></section>
+
+<section id="mentoring"><div class="wrap">
+  <h2>Mentoring</h2>
+  <p class="note" style="margin:0 0 14px">I enjoy working closely with students; several have co-led papers with me.</p>
+  <div class="people">
+    <div class="person"><a href="https://ningning-c.github.io/">Ningning Chen</a><span>Co-first author, SARS-CoV-2 antigenic evolution (Nature Communications 2023)</span></div>
+    <div class="person"><a href="https://huawen-poppy.github.io/">Huawen Zhong</a><span>Co-first author, Unify (Nature Communications 2026) and cross-species benchmark (NAR 2025)</span></div>
+    <div class="person"><a href="https://scholar.google.com/citations?user=bsuXi7YAAAAJ">Junxi Feng</a><span>Research mentee</span></div>
+    <div class="person"><a href="https://www.linkedin.com/in/avon-yang-347096291/">Avon Yang</a><span>Research mentee</span></div>
+  </div>
+</div></section>
+
+<section id="honors"><div class="wrap two">
+  <div>
+    <h2>Grants &amp; patents</h2>
+    <ul class="list">
+      <li>Anthropic AI4Science Grant <span class="sub">PI · AI-driven rare disease research · 2026</span></li>
+      <li>Saudi National Institute of Health Grant <span class="sub">Interpretable deep generative models for forecasting antigenic evolution · 2025</span></li>
+      <li>Compute grants <span class="sub">NSF ACCESS allocation; Lambda Research Grant · 2026</span></li>
+      <li>US Patent Application 17/768,332 <span class="sub">Deep learning-based antibiotic resistance gene prediction</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Education &amp; service</h2>
+    <ul class="list">
+      <li>Ph.D., Computer Science, KAUST <span class="sub">2020–2024 · Advisor: Xin Gao</span></li>
+      <li>M.S., Computer Science, KAUST <span class="sub">2018–2019</span></li>
+      <li>B.S. Bioscience &amp; B.Eng. Computer Science, USTC <span class="sub">2014–2018 · Bei Shizhang Elite Class</span></li>
+      <li>Reviewer <span class="sub">Nature Communications, Bioinformatics; NeurIPS, ICML, ICLR, AISTATS, AAAI</span></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  Broad Institute of MIT and Harvard · Cambridge, MA<br>
+  <a href="mailto:wenkaihann@gmail.com">wenkaihann@gmail.com</a> · Last updated November 2026
+</div></footer>
+
+<script>
+  (function(){
+    var el=document.getElementById('bases'), s='', b='ACGT';
+    for(var i=0;i<160;i++){ var x=b[Math.floor(Math.random()*4)]; s+='<span class="'+x+'">'+x+'</span>'; }
+    el.innerHTML=s;
+  })();
+</script>
+</body>
+</html>

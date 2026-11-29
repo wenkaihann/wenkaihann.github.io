@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="post">
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    {% assign words = content | number_of_words %} · {{ words | divided_by: 200 | plus: 1 }} min read
+    {% if page.tags.size > 0 %}<span class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</span>{% endif %}
+  </p>
+  {{ content }}
+</article>
+<p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>

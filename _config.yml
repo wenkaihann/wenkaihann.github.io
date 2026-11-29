@@ -1,0 +1,21 @@
+title: Wenkai Han
+description: Machine learning scientist at the Broad Institute, building machine learning methods that connect DNA sequence variation to cellular function.
+url: https://wenkaihann.github.io
+author: Wenkai Han
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+highlighter: rouge
+
+# Posts live at /blog/YYYY/MM/DD/slug/
+permalink: /blog/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+feed:
+  path: blog/feed.xml
+
+exclude:
+  - BLOG_HOWTO.md

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,6 +116,7 @@
     <li><a href="#work">Selected work</a></li>
     <li><a href="#pubs">Publications</a></li>
     <li><a href="#mentoring">Mentoring</a></li>
+    <li><a href="blog/">Blog</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </div></nav>
@@ -215,6 +218,18 @@
     <li><time>2024</time><span>Ph.D. in Computer Science, KAUST.</span></li>
   </ul>
 </div></section>
+
+{% if site.posts.size > 0 %}
+<section id="writing"><div class="wrap">
+  <h2>Writing</h2>
+  <ul class="news">
+    {% for post in site.posts limit:3 %}
+    <li><time>{{ post.date | date: "%Y.%m" }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span></li>
+    {% endfor %}
+  </ul>
+  <p class="note"><a href="blog/">All posts →</a></p>
+</div></section>
+{% endif %}
 
 <section id="pubs"><div class="wrap">
   <h2>Selected publications</h2>

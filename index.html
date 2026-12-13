@@ -83,14 +83,18 @@
   .note{font-size:13px;color:var(--muted);margin-top:8px}
 
   .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-  .highlights{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
-  @media (max-width:760px){ .two,.highlights{grid-template-columns:1fr} }
+  @media (max-width:760px){ .two{grid-template-columns:1fr} }
   .list{list-style:none;margin:0;padding:0}
   .list li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.45}
   .list li:last-child{border-bottom:none}
   .list .item-title{font-weight:600;color:var(--ink)}
   .list .sub{display:block;color:var(--muted);font-size:13px}
+
+  .people{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .person{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .person a{font-weight:600;font-size:14.5px}
+  .person span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+  @media (max-width:640px){ .people{grid-template-columns:1fr} }
 
   footer{padding:24px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 </style>
@@ -101,7 +105,7 @@
   <a class="brand" href="#">Wenkai Han</a>
   <ul>
     <li><a href="#about">About</a></li>
-    <li><a href="#highlights">News &amp; Grants</a></li>
+    <li><a href="#news">News</a></li>
     <li><a href="#work">Selected work</a></li>
     <li><a href="#pubs">Publications</a></li>
     <li><a href="#mentoring">Mentoring</a></li>
@@ -137,28 +141,15 @@
   <p>Previously, I earned my Ph.D. in Computer Science at KAUST with Xin Gao, building generative and self-supervised models for single-cell omics and pathogen evolution, after dual training in biology and computer science at USTC.</p>
 </div></section>
 
-<section id="highlights"><div class="wrap highlights">
-  <div id="news">
-    <h2>News</h2>
-    <ul class="news">
-      <li><time>2026.11</time><span><a href="https://doi.org/10.1101/2025.03.12.642879">STAG-seq</a> accepted in <i>Nature Communications</i>.</span></li>
-      <li><time>2026.09</time><span>Received a Lambda Research Grant.</span></li>
-      <li><time>2026.08</time><span>Awarded an Anthropic AI4Science Grant (PI) for AI-driven rare disease research.</span></li>
-      <li><time>2026.07</time><span><a href="https://doi.org/10.1038/s41467-026-76230-y"><i>Unify</i></a> published in <i>Nature Communications</i>.</span></li>
-      <li><time>2025.02</time><span>Saudi National Institute of Health grant on forecasting viral antigenic evolution.</span></li>
-    </ul>
-  </div>
-  <div id="honors">
-    <h2>Grants &amp; patents</h2>
-    <div class="panel">
-      <ul class="list">
-        <li><span class="item-title">Anthropic AI4Science Grant</span><span class="sub">PI · AI-driven rare disease research · 2026</span></li>
-        <li><span class="item-title">Compute grants</span><span class="sub">NSF ACCESS allocation; Lambda Research Grant · 2026</span></li>
-        <li><span class="item-title">Saudi National Institute of Health Grant</span><span class="sub">Generative models for forecasting antigenic evolution · 2025</span></li>
-        <li><span class="item-title">US Patent Application 17/768,332</span><span class="sub">Deep learning-based antibiotic resistance gene prediction</span></li>
-      </ul>
-    </div>
-  </div>
+<section id="news"><div class="wrap">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>2026.11</time><span><a href="https://doi.org/10.1101/2025.03.12.642879">STAG-seq</a> accepted in <i>Nature Communications</i>.</span></li>
+    <li><time>2026.09</time><span>Received a Lambda Research Grant.</span></li>
+    <li><time>2026.08</time><span>Awarded an Anthropic AI4Science Grant (PI) for AI-driven rare disease research.</span></li>
+    <li><time>2026.07</time><span><a href="https://doi.org/10.1038/s41467-026-76230-y"><i>Unify</i></a> published in <i>Nature Communications</i>.</span></li>
+    <li><time>2025.02</time><span>Saudi National Institute of Health grant on forecasting viral antigenic evolution.</span></li>
+  </ul>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -246,14 +237,24 @@
   <p class="note"><sup>†</sup> Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=NZanF70AAAAJ&amp;hl=en">Google Scholar</a>.</p>
 </div></section>
 
-<section id="mentoring"><div class="wrap two">
+<section id="mentoring"><div class="wrap">
+  <h2>Mentoring</h2>
+  <div class="people">
+    <div class="person"><a href="https://ningning-c.github.io/">Ningning Chen</a><span>Ph.D. student, ETH Zurich (Sai Reddy Lab) · Co-first author, Nature Communications 2023</span></div>
+    <div class="person"><a href="https://huawen-poppy.github.io/">Huawen Zhong</a><span>Co-first author, Unify (Nature Communications 2026) &amp; NAR 2025</span></div>
+    <div class="person"><a href="https://scholar.google.com/citations?user=bsuXi7YAAAAJ">Junxi Feng</a><span>Ph.D. student, UC San Diego (Kyle Gaulton Lab)</span></div>
+    <div class="person"><a href="https://www.linkedin.com/in/avon-yang-347096291/">Avon Yang</a><span>Ph.D. student, Harvard University (Liming Liang Lab)</span></div>
+  </div>
+</div></section>
+
+<section id="honors"><div class="wrap two">
   <div>
-    <h2>Mentoring</h2>
+    <h2>Grants &amp; patents</h2>
     <ul class="list">
-      <li><a class="item-title" href="https://ningning-c.github.io/">Ningning Chen</a><span class="sub">Co-first author, SARS-CoV-2 antigenic evolution (Nature Communications 2023)</span></li>
-      <li><a class="item-title" href="https://huawen-poppy.github.io/">Huawen Zhong</a><span class="sub">Co-first author, Unify (Nature Communications 2026) &amp; NAR 2025</span></li>
-      <li><a class="item-title" href="https://scholar.google.com/citations?user=bsuXi7YAAAAJ">Junxi Feng</a><span class="sub">Research mentee</span></li>
-      <li><a class="item-title" href="https://www.linkedin.com/in/avon-yang-347096291/">Avon Yang</a><span class="sub">Research mentee</span></li>
+      <li><span class="item-title">Anthropic AI4Science Grant</span><span class="sub">PI · AI-driven rare disease research · 2026</span></li>
+      <li><span class="item-title">Compute grants</span><span class="sub">NSF ACCESS allocation; Lambda Research Grant · 2026</span></li>
+      <li><span class="item-title">Saudi National Institute of Health Grant</span><span class="sub">Generative models for forecasting antigenic evolution · 2025</span></li>
+      <li><span class="item-title">US Patent Application 17/768,332</span><span class="sub">Deep learning-based antibiotic resistance gene prediction</span></li>
     </ul>
   </div>
   <div id="background">

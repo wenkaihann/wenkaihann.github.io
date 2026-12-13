@@ -5,8 +5,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wenkai Han — Machine Learning Scientist</title>
-<meta name="description" content="Wenkai Han, machine learning scientist at the Broad Institute, building machine learning methods that connect DNA sequence variation to cellular function.">
+<title>Wenkai Han — AI for Genomics Researcher</title>
+<meta name="description" content="Wenkai Han, AI for Genomics researcher at the Broad Institute, building verifiable AI systems that connect DNA sequence variation to cellular function.">
 <style>
   :root{
     --bg:#fbfaf7; --surface:#ffffff; --ink:#1c1d1f; --muted:#5f6368; --line:#e6e3dc;
@@ -91,10 +91,13 @@
   .note{font-size:13px;color:var(--muted);margin-top:10px}
 
   .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-  @media (max-width:720px){ .two{grid-template-columns:1fr} }
+  .highlights{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 18px}
+  @media (max-width:760px){ .two,.highlights{grid-template-columns:1fr} }
   .list{list-style:none;margin:0;padding:0}
   .list li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
   .list li:last-child{border-bottom:none}
+  .list .item-title{font-weight:600;color:var(--ink)}
   .list .sub{display:block;color:var(--muted);font-size:13px}
 
   .people{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -112,7 +115,7 @@
   <a class="brand" href="#">Wenkai Han</a>
   <ul>
     <li><a href="#about">About</a></li>
-    <li><a href="#research">Research</a></li>
+    <li><a href="#highlights">News &amp; Grants</a></li>
     <li><a href="#work">Selected work</a></li>
     <li><a href="#pubs">Publications</a></li>
     <li><a href="#mentoring">Mentoring</a></li>
@@ -126,11 +129,12 @@
     <div class="avatar"><img src="photo.jpg" alt="Wenkai Han"></div>
     <div>
       <h1>Wenkai Han</h1>
-      <p class="role">Machine Learning Scientist · Postdoctoral Associate with <a href="https://www.broadinstitute.org/bios/ramnik-xavier">Ramnik Xavier</a>, Broad Institute of MIT and Harvard</p>
+      <p class="role">AI for Genomics Researcher · Postdoctoral Associate with <a href="https://www.broadinstitute.org/bios/ramnik-xavier">Ramnik Xavier</a>, Broad Institute of MIT and Harvard</p>
       <p class="tagline">I build AI systems that <em>decode how genetic variants shape cellular function</em>, and the experiments that hold them to account.</p>
       <div class="links">
         <a href="CV.pdf">CV</a>
         <a href="https://scholar.google.com/citations?user=NZanF70AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://x.com/WenkaiHann">X (Twitter)</a>
         <a href="https://www.linkedin.com/in/wenkai-han-b78880252">LinkedIn</a>
         <a href="https://github.com/wenkaihann">GitHub</a>
         <a href="mailto:wenkaihann@gmail.com">Email</a>
@@ -143,25 +147,34 @@
 <main>
 <section id="about"><div class="wrap about">
   <h2>About</h2>
-  <p>I am a machine learning scientist at the Broad Institute of MIT and Harvard, where I am a postdoctoral associate in <a href="https://www.broadinstitute.org/bios/ramnik-xavier">Ramnik Xavier</a>&rsquo;s lab, working closely with <a href="https://www.broadinstitute.org/bios/daniel-graham">Daniel Graham</a>. My research asks how genetic variants change gene regulation in specific cell types, and how we can build models that read this from DNA sequence.</p>
+  <p>I am an AI for Genomics researcher at the Broad Institute of MIT and Harvard, where I am a postdoctoral associate in <a href="https://www.broadinstitute.org/bios/ramnik-xavier">Ramnik Xavier</a>&rsquo;s lab, working closely with <a href="https://www.broadinstitute.org/bios/daniel-graham">Daniel Graham</a>. My research asks how genetic variants change gene regulation in specific cell types, and how we can build models that read this from DNA sequence.</p>
   <p>My current work aims at what I call <b>&ldquo;Lean for Functional Genomics&rdquo;</b>: verifiable causal benchmarks and closed perturbation loops. Lean checks every step of a mathematical proof. In the same way, I want claims about variant function to be checked against experiments, not taken on trust. This means bridging three things: frontier AI agents that propose hypotheses and design experiments, sequence-to-function models that predict variant effects, and base editing in primary human cells that tests those predictions directly. Each round of experimental results then sharpens the next round of predictions.</p>
   <p>Before the Broad, I completed my Ph.D. in Computer Science at KAUST with Xin Gao, building generative and self-supervised models for single-cell omics and pathogen evolution. I trained in both biology and computer science at the University of Science and Technology of China.</p>
 </div></section>
 
-<section id="research"><div class="wrap">
-  <h2>Research themes</h2>
-  <div class="themes">
-    <div class="theme">
-      <h3>Variant-to-function at scale</h3>
-      <p>Single-cell methods that read base-edited genotypes alongside the transcriptome, resolving how variants act in primary human immune cells.</p>
-    </div>
-    <div class="theme">
-      <h3>Regulatory genomics</h3>
-      <p>Enhancer–gene mapping, variant effect prediction, and fine-mapping to explain how non-coding variants act in specific cell types.</p>
-    </div>
-    <div class="theme">
-      <h3>Representation learning for biology</h3>
-      <p>Self-supervised and transfer learning across cells, modalities and species, with careful benchmarking of what models really learn.</p>
+<section id="highlights"><div class="wrap highlights">
+  <div id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>2026.11</time><span><a href="https://doi.org/10.1101/2025.03.12.642879">STAG-seq</a>, our single-cell method for reading base-edited genotypes and transcriptomes in the same cell, accepted in <i>Nature Communications</i>.</span></li>
+      <li><time>2026.09</time><span>Received a Lambda Research Grant.</span></li>
+      <li><time>2026.08</time><span>Awarded an Anthropic AI4Science Grant (PI) for AI-driven rare disease research.</span></li>
+      <li><time>2026.07</time><span><a href="https://doi.org/10.1038/s41467-026-76230-y"><i>Unify</i></a> published in <i>Nature Communications</i>.</span></li>
+      <li><time>2025.03</time><span>Preprint on single-cell genotyping of base-edited variants posted on bioRxiv.</span></li>
+      <li><time>2025.02</time><span>Saudi National Institute of Health grant on forecasting antigenic evolution in pandemic-prone viruses.</span></li>
+      <li><time>2024</time><span>Joined the Broad Institute as a postdoctoral associate with Ramnik Xavier.</span></li>
+      <li><time>2024</time><span>Ph.D. in Computer Science, KAUST.</span></li>
+    </ul>
+  </div>
+  <div id="honors">
+    <h2>Grants &amp; patents</h2>
+    <div class="panel">
+      <ul class="list">
+        <li><span class="item-title">Anthropic AI4Science Grant</span><span class="sub">PI · AI-driven rare disease research · 2026</span></li>
+        <li><span class="item-title">Compute grants</span><span class="sub">NSF ACCESS allocation; Lambda Research Grant · 2026</span></li>
+        <li><span class="item-title">Saudi National Institute of Health Grant</span><span class="sub">Interpretable deep generative models for forecasting antigenic evolution · 2025</span></li>
+        <li><span class="item-title">US Patent Application 17/768,332</span><span class="sub">Deep learning-based antibiotic resistance gene prediction</span></li>
+      </ul>
     </div>
   </div>
 </div></section>
@@ -173,7 +186,7 @@
       <div class="fig"><img src="figs/stagseq.jpg" alt="Single-cell genotyping and transcriptomics workflow" loading="lazy"></div>
       <div class="body">
         <h3>Reading genotype and transcriptome in the same cell</h3>
-        <div class="venue">bioRxiv · 2025</div>
+        <div class="venue">Nature Communications · 2026 (Accepted)</div>
         <p>A single-cell method that reads base-edited genotypes directly from genomic DNA alongside the transcriptome, resolving mono- vs. biallelic variant effects in primary human immune cells.</p>
         <div class="more"><a href="https://doi.org/10.1101/2025.03.12.642879">Preprint</a></div>
       </div>
@@ -208,18 +221,22 @@
   </div>
 </div></section>
 
-<section id="news"><div class="wrap">
-  <h2>News</h2>
-  <ul class="news">
-    <li><time>2026.11</time><span><a href="https://doi.org/10.1101/2025.03.12.642879">STAG-seq</a>, our single-cell method for reading base-edited genotypes and transcriptomes in the same cell, accepted in <i>Nature Communications</i>.</span></li>
-    <li><time>2026.09</time><span>Received a Lambda Research Grant.</span></li>
-    <li><time>2026.08</time><span>Awarded an Anthropic AI4Science Grant (PI) for AI-driven rare disease research.</span></li>
-    <li><time>2026.07</time><span><a href="https://doi.org/10.1038/s41467-026-76230-y"><i>Unify</i></a> published in <i>Nature Communications</i>.</span></li>
-    <li><time>2025.03</time><span>Preprint on single-cell genotyping of base-edited variants posted on bioRxiv.</span></li>
-    <li><time>2025.02</time><span>Saudi National Institute of Health grant on forecasting antigenic evolution in pandemic-prone viruses.</span></li>
-    <li><time>2024</time><span>Joined the Broad Institute as a postdoctoral associate with Ramnik Xavier.</span></li>
-    <li><time>2024</time><span>Ph.D. in Computer Science, KAUST.</span></li>
-  </ul>
+<section id="research"><div class="wrap">
+  <h2>Research themes</h2>
+  <div class="themes">
+    <div class="theme">
+      <h3>Variant-to-function at scale</h3>
+      <p>Single-cell methods that read base-edited genotypes alongside the transcriptome, resolving how variants act in primary human immune cells.</p>
+    </div>
+    <div class="theme">
+      <h3>Regulatory genomics</h3>
+      <p>Enhancer–gene mapping, variant effect prediction, and fine-mapping to explain how non-coding variants act in specific cell types.</p>
+    </div>
+    <div class="theme">
+      <h3>Representation learning for biology</h3>
+      <p>Self-supervised and transfer learning across cells, modalities and species, with careful benchmarking of what models really learn.</p>
+    </div>
+  </div>
 </div></section>
 
 {% if site.posts.size > 0 %}
@@ -245,7 +262,7 @@
     <li>
       <div class="t"><a href="https://doi.org/10.1101/2025.03.12.642879">Sensitive transcriptomics and genotyping reveals function of genetic variants in immunity</a></div>
       <div class="au">K. Liu<sup>†</sup>, A. Rasmussen<sup>†</sup>, <b>W. Han<sup>†</sup></b>, et al.</div>
-      <div class="v"><i>bioRxiv</i>, 2025</div>
+      <div class="v"><i>Nature Communications</i>, accepted, 2026 (bioRxiv, 2025)</div>
     </li>
     <li>
       <div class="t"><a href="https://doi.org/10.1093/nar/gkae1316">Benchmarking cross-species single-cell RNA-seq data integration methods: towards a cell type tree of life</a></div>
@@ -282,23 +299,20 @@
   </div>
 </div></section>
 
-<section id="honors"><div class="wrap two">
+<section id="background"><div class="wrap two">
   <div>
-    <h2>Grants &amp; patents</h2>
+    <h2>Education</h2>
     <ul class="list">
-      <li>Anthropic AI4Science Grant <span class="sub">PI · AI-driven rare disease research · 2026</span></li>
-      <li>Saudi National Institute of Health Grant <span class="sub">Interpretable deep generative models for forecasting antigenic evolution · 2025</span></li>
-      <li>Compute grants <span class="sub">NSF ACCESS allocation; Lambda Research Grant · 2026</span></li>
-      <li>US Patent Application 17/768,332 <span class="sub">Deep learning-based antibiotic resistance gene prediction</span></li>
+      <li><span class="item-title">Ph.D., Computer Science, KAUST</span><span class="sub">2020–2024 · Advisor: Xin Gao</span></li>
+      <li><span class="item-title">M.S., Computer Science, KAUST</span><span class="sub">2018–2019</span></li>
+      <li><span class="item-title">B.S. Bioscience &amp; B.Eng. Computer Science, USTC</span><span class="sub">2014–2018 · Bei Shizhang Elite Class</span></li>
     </ul>
   </div>
   <div>
-    <h2>Education &amp; service</h2>
+    <h2>Academic service</h2>
     <ul class="list">
-      <li>Ph.D., Computer Science, KAUST <span class="sub">2020–2024 · Advisor: Xin Gao</span></li>
-      <li>M.S., Computer Science, KAUST <span class="sub">2018–2019</span></li>
-      <li>B.S. Bioscience &amp; B.Eng. Computer Science, USTC <span class="sub">2014–2018 · Bei Shizhang Elite Class</span></li>
-      <li>Reviewer <span class="sub">Nature Communications, Bioinformatics; NeurIPS, ICML, ICLR, AISTATS, AAAI</span></li>
+      <li><span class="item-title">Journal reviewer</span><span class="sub">Nature Communications, Bioinformatics</span></li>
+      <li><span class="item-title">Conference reviewer</span><span class="sub">NeurIPS, ICML, ICLR, AISTATS, AAAI</span></li>
     </ul>
   </div>
 </div></section>
@@ -306,7 +320,7 @@
 
 <footer id="contact"><div class="wrap">
   Broad Institute of MIT and Harvard · Cambridge, MA<br>
-  <a href="mailto:wenkaihann@gmail.com">wenkaihann@gmail.com</a> · Last updated November 2026
+  <a href="mailto:wenkaihann@gmail.com">wenkaihann@gmail.com</a> · Last updated December 2026
 </div></footer>
 
 <script>

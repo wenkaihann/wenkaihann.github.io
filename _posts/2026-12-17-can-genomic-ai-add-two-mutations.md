@@ -10,6 +10,10 @@ tags: [genomic-ai, epistasis, iclr-2027, benchmarks]
 
 Only partly. Models rank single mutations well, drop sharply on pairwise interactions (AUROC ≤ 0.68, barely ahead of 0.62 for `1 / distance` alone), and across 421 personal genomes fail to beat naively adding up single-mutation effects.
 
+<video autoplay loop muted playsinline controls style="width:100%;border-radius:10px;border:1px solid var(--line);margin:22px 0 24px;display:block">
+  <source src="/figs/blog/epistasis-anim.mp4" type="video/mp4">
+</video>
+
 ---
 
 Over 90% of disease-associated genetic variants lie outside protein-coding genes, in the regulatory DNA that controls when and how strongly genes turn on. Modern genomic AI—both supervised sequence-to-function predictors (Enformer, Borzoi, AlphaGenome) and self-supervised DNA language models (Nucleotide Transformer, Evo 2)—tries to read that regulatory grammar straight from sequence.

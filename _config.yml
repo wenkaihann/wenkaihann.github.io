@@ -11,6 +11,7 @@ highlighter: rouge
 
 # Posts live at /blog/YYYY/MM/DD/slug/
 permalink: /blog/:year/:month/:day/:title/
+future: true
 
 plugins:
   - jekyll-feed

@@ -31,7 +31,7 @@
   nav .brand{font-weight:650;color:var(--ink)}
   nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}
   nav ul a{color:var(--muted)} nav ul a:hover{color:var(--ink);text-decoration:none}
-  @media (max-width:680px){ nav ul{display:none} }
+  @media (max-width:680px){ nav ul{gap:12px;font-size:13px} nav .hide-sm{display:none} }
 
   header.hero{padding:38px 0 22px}
   .hero-grid{display:grid;grid-template-columns:108px 1fr;gap:24px;align-items:center}
@@ -59,9 +59,9 @@
 
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .card .fig{aspect-ratio:2/1;background:#fff;display:grid;place-items:center;
-             padding:8px;border-bottom:1px solid var(--line)}
-  .card .fig img{width:100%;height:100%;object-fit:contain;display:block}
+  .card .fig{height:196px;background:#fff;display:flex;align-items:center;justify-content:center;
+             padding:10px;border-bottom:1px solid var(--line);overflow:hidden}
+  .card .fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
   .card .body{padding:12px 16px 14px}
   .card h3{margin:0 0 2px;font-size:15.5px}
   .card .venue{font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:6px}
@@ -104,13 +104,13 @@
 <nav><div class="wrap">
   <a class="brand" href="#">Wenkai Han</a>
   <ul>
-    <li><a href="#about">About</a></li>
+    <li class="hide-sm"><a href="#about">About</a></li>
     <li><a href="#news">News</a></li>
-    <li><a href="#work">Selected work</a></li>
+    <li><a href="#work">Work</a></li>
     <li><a href="#pubs">Publications</a></li>
-    <li><a href="#mentoring">Mentoring</a></li>
+    <li class="hide-sm"><a href="#mentoring">Mentoring</a></li>
     <li><a href="blog/">Blog</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li class="hide-sm"><a href="#contact">Contact</a></li>
   </ul>
 </div></nav>
 
@@ -168,7 +168,7 @@
     <article class="card">
       <div class="fig"><img src="figs/stagseq.jpg" alt="Single-cell genotyping and transcriptomics workflow" loading="lazy"></div>
       <div class="body">
-        <h3>Reading genotype and transcriptome in the same cell</h3>
+        <h3>STAG-seq: reading genotype and transcriptome in the same cell</h3>
         <div class="venue">Nature Communications · 2026 (Accepted)</div>
         <p>A single-cell method that reads base-edited genotypes directly from genomic DNA alongside the transcriptome, resolving mono- vs. biallelic variant effects in primary human immune cells.</p>
         <div class="more"><a href="https://doi.org/10.1101/2025.03.12.642879">Preprint</a></div>

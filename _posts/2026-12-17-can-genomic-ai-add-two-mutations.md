@@ -6,7 +6,7 @@ date: 2026-12-17
 tags: [genomic-ai, epistasis, iclr-2027, benchmarks]
 ---
 
-**TL;DR:** In our ICLR 2027 paper, [Beyond Single Variants](https://openreview.net/forum?id=FVwIiNbeUM) (with Junxi Feng and Siying Yang), we ask a simple question of five widely used genomic models—Enformer, Borzoi, AlphaGenome, Nucleotide Transformer, and Evo 2: *if a model understands mutation A and mutation B on their own, can it predict what happens when both occur together?*
+**TL;DR:** In our ICLR 2027 paper, [Beyond Single Variants](https://openreview.net/forum?id=FVwIiNbeUM) (with Junxi Feng and Siying Yang; [code & benchmark](https://github.com/VeriGenomics/Beyond-Single-Variants)), we ask a simple question of five widely used genomic models—Enformer, Borzoi, AlphaGenome, Nucleotide Transformer, and Evo 2: *if a model understands mutation A and mutation B on their own, can it predict what happens when both occur together?*
 
 Only partly. Models rank single mutations well, drop sharply on pairwise interactions (AUROC ≤ 0.68, barely ahead of 0.62 for `1 / distance` alone), and across 421 personal genomes fail to beat naively adding up single-mutation effects.
 
@@ -68,4 +68,4 @@ On December 17, 2026, Anthropic launched [Claude Conjectures](https://conjecture
 
 Closing that gap will take more than scaling up single-reference pretraining. It calls for haplotype-contrastive data, post-training objectives that calibrate non-additivity while supervising real motif cooperativity, and compositional benchmarks built into model development from day one.
 
-*Read the full paper on [OpenReview](https://openreview.net/forum?id=FVwIiNbeUM). The harmonized benchmark, splits, and evaluation code will be released with the camera-ready version. Questions or ideas? Reach me at [wenkaihann@gmail.com](mailto:wenkaihann@gmail.com).*
+*Read the full paper on [OpenReview](https://openreview.net/forum?id=FVwIiNbeUM) and explore the harmonized benchmark, splits, and evaluation code on [GitHub](https://github.com/VeriGenomics/Beyond-Single-Variants). Questions or ideas? Reach me at [wenkaihann@gmail.com](mailto:wenkaihann@gmail.com).*

@@ -333,6 +333,7 @@ OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE python3 verify.py --split test
 OMP_NUM_THREADS=4 python3 omp_rule_ladder.py
 ```
 
+{% raw %}
 ```bibtex
 @misc{han2026beating_genomic_neural_nets,
   title        = {{Beating Genomic Neural Nets with Code}},
@@ -343,5 +344,6 @@ OMP_NUM_THREADS=4 python3 omp_rule_ladder.py
   note         = {Blog post}
 }
 ```
+{% endraw %}
 
 *Acknowledgments: Thank you to Jiayi Weng (`@Trinkle23897`) for [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/), which directly inspired this experiment, to Bernardo de Almeida, Alexander Stark, and colleagues for the open DeepSTARR benchmark, and to Miles Cranmer (`@MilesCranmer`) for championing compact symbolic and code-level scientific models. Questions or ideas? Reach me at [wenkaihann@gmail.com](mailto:wenkaihann@gmail.com).*
